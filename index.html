@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Zero Studios</title>
+<meta name="description" content="Chapter Zero Studios 是一支独立游戏团队，用 Unreal Engine 制作重视探索与人物的 3D 叙事游戏。">
+<meta property="og:title" content="Chapter Zero Studios">
+<meta property="og:description" content="一支独立游戏团队，正在制作第一部 3D 叙事游戏。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chapter-zero-studios.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132a33'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23e9c37a'%3E0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f2ea;
+    --surface: #fffdf8;
+    --text: #1d2a2f;
+    --muted: #5c6a6f;
+    --line: #ddd5c6;
+    --accent: #1f6f78;
+    --gold: #b8862f;
+    --sea-1: #163843;
+    --sea-2: #1f5561;
+    --radius: 14px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a1e;
+      --surface: #152328;
+      --text: #e8e4db;
+      --muted: #9aa8ac;
+      --line: #263a40;
+      --accent: #6cc3c9;
+      --gold: #e9c37a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; color: var(--text); text-decoration: none; }
+  .mark {
+    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--sea-1); color: #e9c37a; font-family: Georgia, "Times New Roman", serif; font-size: 20px;
+  }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  .hero {
+    position: relative; overflow: hidden; color: #f3efe6;
+    background:
+      radial-gradient(ellipse 60% 50% at 78% 18%, rgba(233,195,122,.35), transparent 70%),
+      linear-gradient(180deg, var(--sea-1) 0%, var(--sea-2) 62%, #2b6d73 100%);
+  }
+  .hero .wrap { padding-top: 110px; padding-bottom: 150px; position: relative; z-index: 2; }
+  .eyebrow { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: #e9c37a; margin: 0 0 18px; }
+  .hero h1 { font-family: Georgia, "Songti SC", "Noto Serif SC", serif; font-weight: 600; font-size: clamp(38px, 6vw, 64px); line-height: 1.15; margin: 0 0 22px; }
+  .hero p.lead { max-width: 560px; font-size: 19px; color: #d6e1df; margin: 0 0 34px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 15px;
+    background: #e9c37a; color: #172a30;
+  }
+  .btn.ghost { background: transparent; color: #f3efe6; border: 1px solid rgba(243,239,230,.45); margin-left: 10px; }
+  .waves { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; width: 100%; height: 120px; }
+  .waves path:nth-child(1) { fill: rgba(246,242,234,.12); }
+  .waves path:nth-child(2) { fill: rgba(246,242,234,.18); }
+  .waves path:nth-child(3) { fill: var(--bg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .waves path:nth-child(1) { animation: drift 14s ease-in-out infinite alternate; }
+    .waves path:nth-child(2) { animation: drift 10s ease-in-out infinite alternate-reverse; }
+  }
+  @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+
+  section { padding: 84px 0; }
+  section h2 { font-family: Georgia, "Songti SC", "Noto Serif SC", serif; font-size: 32px; font-weight: 600; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 40px; max-width: 640px; }
+
+  .game {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  }
+  .game-art {
+    min-height: 320px; position: relative;
+    background:
+      linear-gradient(180deg, transparent 55%, rgba(16,40,48,.55)),
+      linear-gradient(160deg, #f2d39a 0%, #d99a62 38%, #5a7f86 70%, #1d4651 100%);
+  }
+  .game-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .game-body { padding: 36px; }
+  .tag { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); margin-bottom: 14px; }
+  .game-body h3 { font-family: Georgia, "Songti SC", "Noto Serif SC", serif; font-size: 30px; margin: 0 0 6px; font-weight: 600; }
+  .game-body .en { color: var(--muted); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 18px; }
+  .facts { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; font-size: 15px; }
+  .facts li { display: flex; gap: 12px; }
+  .facts b { min-width: 52px; color: var(--muted); font-weight: 500; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .card .num { font-family: Georgia, serif; color: var(--gold); font-size: 15px; margin-bottom: 8px; }
+  .card h4 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+  .contact { text-align: center; border-top: 1px solid var(--line); }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
+  .contact .btn { background: var(--accent); color: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 820px) {
+    nav a:not(:last-child) { display: none; }
+    .game { grid-template-columns: 1fr; }
+    .game-art { min-height: 220px; }
+    .cards { grid-template-columns: 1fr; }
+    .hero .wrap { padding-top: 80px; padding-bottom: 120px; }
+    .btn.ghost { margin: 12px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark">0</span>Chapter Zero Studios</a>
+    <nav>
+      <a href="#game">作品</a>
+      <a href="#how">我们怎么做</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="简介">
+    <div class="wrap">
+      <p class="eyebrow">Independent Game Studio</p>
+      <h1>每个故事，<br>都从第零章开始。</h1>
+      <p class="lead">我们是一支小型独立游戏团队，用 Unreal Engine 制作重视探索与人物的 3D 叙事游戏。</p>
+      <a class="btn" href="#game">看看我们在做什么</a>
+      <a class="btn ghost" href="https://github.com/Chapter-Zero-Studios">GitHub</a>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 C240,20 480,100 720,60 C960,20 1200,100 1440,60 L1440,120 L0,120 Z"/>
+      <path d="M0,78 C260,40 520,110 780,74 C1040,40 1260,104 1440,80 L1440,120 L0,120 Z"/>
+      <path d="M0,96 C300,70 560,118 840,94 C1100,72 1300,110 1440,98 L1440,120 L0,120 Z"/>
+    </svg>
+  </section>
+
+  <section id="game">
+    <div class="wrap">
+      <h2>正在制作</h2>
+      <p class="sub">第一部作品正在制作中。</p>
+
+      <article class="game">
+        <div class="game-art" role="img" aria-label="黄昏剪影插画">
+          <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <circle cx="430" cy="120" r="46" fill="#fbe3ad" opacity=".85"/>
+            <path d="M0,250 L60,250 L60,200 L95,200 L95,170 L120,150 L145,170 L145,215 L190,215 L190,185 L230,185 L230,240 L280,240 L280,205 L300,190 L320,205 L320,250 L600,250 L600,360 L0,360 Z" fill="#183c46"/>
+            <rect x="110" y="178" width="8" height="12" fill="#f2c76e"/>
+            <rect x="200" y="198" width="8" height="12" fill="#f2c76e"/>
+            <rect x="292" y="215" width="7" height="10" fill="#f2c76e"/>
+            <path d="M370,250 L520,250 L505,268 L385,268 Z" fill="#14343d"/>
+            <path d="M445,250 L445,170 L490,244 Z" fill="#20505b"/>
+            <path d="M0,282 C120,272 220,292 340,282 C460,272 540,290 600,282" stroke="#f6e0b0" stroke-opacity=".35" stroke-width="2" fill="none"/>
+            <path d="M0,306 C140,298 240,314 360,306 C470,298 550,312 600,306" stroke="#f6e0b0" stroke-opacity=".2" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="game-body">
+          <span class="tag">开发中</span>
+          <h3>新作开发中</h3>
+          <p class="en">Untitled project</p>
+          <p>我们的第一部 3D 叙事游戏正在制作。名字、画面和更多消息，会在准备好的时候放在这里。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top: 0;">
+    <div class="wrap">
+      <h2>我们怎么做</h2>
+      <p class="sub">团队不大，所以我们格外在意每一步是否真的有效。</p>
+      <div class="cards">
+        <div class="card">
+          <div class="num">01</div>
+          <h4>先能走通，再谈扩建</h4>
+          <p>每个区域先做成能实际走一遍的版本，确认路线、手感和节奏，再往上加内容。</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h4>新工具要先过对照</h4>
+          <p>引入新工具前，我们先在同一场景里做对照试验，看它是否真的省时、是否守住质量。</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h4>让陌生人来试玩</h4>
+          <p>最终判断交给第一次接触游戏的人：他们会不会迷路，愿不愿意继续往前走。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>保持联系</h2>
+      <p>想了解项目进展，或者有合作的想法，可以在 GitHub 上找到我们。</p>
+      <a class="btn" href="https://github.com/Chapter-Zero-Studios">访问 GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Chapter Zero Studios</span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
